@@ -1,10 +1,13 @@
-__pycache__/
-.env
-.vscode
-.idea
-.pytest_cache/
-.mypy_cache/
 .DS_Store
-.coverage
-.pytest.xml
-/venv/
+.idea/
+.vscode/
+.env
+.env.*
+node_modules/
+dist/
+*.log
+temp/
+
+# Local inventories can contain hostnames and commands.
+/services/*
+!/services/.gitkeep

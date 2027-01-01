@@ -1,0 +1,11 @@
+**
+!nginx.conf
+!frontend/package*.json
+!frontend/index.html
+!frontend/*.config.js
+!frontend/cli/**
+!frontend/shared/**
+!frontend/src/**
+!frontend/tests/**
+**/.env*
+**/.DS_Store

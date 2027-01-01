@@ -1,0 +1,8 @@
+services:
+  releases-info:
+    build: .
+    ports:
+      - "127.0.0.1:${RELEASES_INFO_PORT:-8000}:8000"
+    volumes:
+      - ./services:/srv/services:ro
+    restart: unless-stopped

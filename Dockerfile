@@ -1,10 +1,12 @@
-FROM python:3.11.3-slim-buster
+FROM node:24-alpine AS web
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend ./
+RUN npm test && npm run build
 
-RUN apt update && apt upgrade -y && pip install poetry
-
-WORKDIR /app
-
-COPY . .
-
-RUN poetry config virtualenvs.create false
-RUN poetry install
+# Keep local service files out of the image. Mount them at /srv/services.
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=web /web/dist /srv
+EXPOSE 8000
