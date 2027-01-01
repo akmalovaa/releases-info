@@ -83,9 +83,9 @@ Repeat steps 1–5 for each service.
 5. **Save** `description`, `installed`, `latest` and the review together. Preserve `branch` and `notes`.
    Set `checked_at` to today's date even when nothing changed.
    - Refresh `description` in the user's language on **every** check. Keep the sentence about the
-     service, then give the exact versions for Stable, each installed or pinned branch and any other
-     supported or newer branch. For example, “The latest patch for 2.1 is 2.1.4. The latest stable
-     release is 2.2.0.” List each version once.
+     service. If there are newer branches or channels than `latest`, such as Mainline, add the exact
+     latest version of each. For example, “The latest mainline release is 1.31.11.” Leave out
+     `latest` itself, because the dashboard already shows it.
    - If a version or the review could not be verified, keep the previous values and date, and
      continue with the next service.
 6. **Validate and report.** Run `npm --prefix frontend run check` and fix file format problems in scope.
@@ -100,7 +100,7 @@ Start the file with a YAML header between two `---` lines. Quote text containing
 | Field | What to record |
 |---|---|
 | `name` | Display name. The only field a draft needs |
-| `description` | What the service does and the [latest available versions](#check-each-service) |
+| `description` | What the service does and any [branches or channels newer than `latest`](#check-each-service) |
 | `releases_url` | Official releases page |
 | `check` | A runnable read-only command or exact MCP call and result field. Keep explanations in `notes` |
 | `installed` | List each `location` once with its `version` and optional `released_at` |
@@ -120,7 +120,8 @@ a review, `latest` is outside the pinned `branch`, or an installation is newer t
 ### Review
 
 Write below the YAML header in the user's language. Start with one sentence that helps them decide.
-Only include claims supported by the pages you read.
+Only include claims supported by the pages you read and the user's configuration. Check each point
+against that configuration and say whether it applies. Write “if you use X” only when you can't check.
 
 Then use these level-two headings and one `- ` per point. Write the headings exactly as shown, in
 English or Russian, even if the text is in another language. Omit empty sections.

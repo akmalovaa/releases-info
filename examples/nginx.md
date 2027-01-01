@@ -1,6 +1,6 @@
 ---
 name: NGINX
-description: Public HTTPS reverse proxy. The latest stable release is 1.30.9 in the pinned 1.30 branch. The latest mainline release is 1.31.11.
+description: Public HTTPS reverse proxy. The latest mainline release is 1.31.11.
 icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nginx.svg
 releases_url: https://nginx.org/en/CHANGES-1.30
 branch: 1.30
@@ -23,6 +23,7 @@ Update NGINX on edge-01 today. This proxy uses TLS 1.3 and HTTP keepalive.
 
 - CVE-2026-141128 allows an unauthenticated client to crash a worker process in NGINX 1.30.8.
 - The fix is available in 1.30.9 (stable) and 1.31.11 (mainline).
+- The other five vulnerabilities fixed in 1.30.9 need subrequests, HTTP/3 with OCSP, the mp4 module, `underscores_in_headers`, or variables in `root` or `alias`. This proxy uses none of them.
 
 ## Sources
 

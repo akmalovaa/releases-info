@@ -1,8 +1,10 @@
 # Releases info
 
-releases-info is just a set of instructions for your agent and a web UI for the results. You can see what's new and useful for your project, which vulnerabilities have been fixed and what might break when you update.
+Instructions for your AI agent and a simple dashboard that shows which of your services need updating.
 
-Let your AI agent check all available updates for your services and suggest which ones to install now and which to skip.
+Ask your agent to check for updates. It reads the release notes for each service and explains what's new and useful, which vulnerabilities were fixed and what might break. Then it recommends updating now, waiting or skipping the update.
+
+Your agent doesn't install anything. It saves its reviews as Markdown files, and the dashboard displays them.
 
 [Quick start](#quick-start) · [Try the demo](#try-the-demo) · [Sample review](examples/nginx.md) · [Comparison](#how-it-compares) · [Русский](README.ru.md)
 
@@ -14,9 +16,9 @@ Let your AI agent check all available updates for your services and suggest whic
 - Apps in Docker and Kubernetes, databases, Proxmox and RouterOS on your home router can all go on the same list.
 - You don't need to write scripts or set up integrations for each service.
 - If you skipped several releases, your agent checks them all.
-- Each review is a [Markdown file](examples/nginx.md) with links to the sources. You can attach it to an issue and discuss it with your team.
+- Every review links to its sources. You can attach [the file](examples/nginx.md) to an issue and discuss it with your team.
 - The dashboard runs without a database or API key.
-- Nothing gets installed automatically. You decide what to update and when.
+- Your agent writes reviews in your language. The dashboard is available in English and Russian.
 
 **The downside** is that you need your AI agent for each new check, and each run uses tokens.
 
@@ -29,7 +31,7 @@ cd releases-info
 
 ### Check your services
 
-Open the repo in your coding agent. Replace Immich and `media-server` with your own service and server names.
+Open the project folder in your coding agent, such as Claude Code or Codex, and send it this request. Replace Immich and `media-server` with your own service and server names.
 
 ```text
 Follow the instructions in AGENTS.md.
@@ -45,7 +47,7 @@ Next time, just ask it to `Check for updates`.
 
 ### Try the demo
 
-See a sample NGINX review without an agent, an API key or access to any servers.
+See a sample NGINX review without an agent, an API key or access to any servers. You only need Docker.
 
 ```sh
 cp -i examples/nginx.md services/
@@ -75,7 +77,7 @@ npm --prefix frontend run dev
 Tell your agent what matters to you. It saves the details in the [service file](docs/services.md#file-format) and uses them in future checks.
 
 - “We use LDAP to log in to Nextcloud. Let me know if we'll need to change any settings.”
-- “Stay on NGINX 1.30.” Your agent will recommend a patch for that branch and list the latest stable version.
+- “Stay on NGINX 1.30.” Your agent will recommend a patch for that branch and list any newer versions.
 - “NGINX runs on staging, prod-1 and prod-2.” One review shows which servers are still on the old version.
 
 ## How it compares
@@ -92,8 +94,8 @@ There's no built-in scheduler or notification service. You can keep using your e
 
 ## Data and access
 
-- Only your agent needs access to your systems. The dashboard reads the files in `services/` every 15 seconds.
-- Git ignores these files, so back them up separately.
+- Only your agent needs access to your systems. [AGENTS.md](AGENTS.md) tells it not to change anything, but that's only an instruction. Read-only access is safer.
+- The dashboard reads the files in `services/` every 15 seconds. Git ignores them, so back them up separately.
 - **There is no login.** By default, the dashboard is only available on the machine it runs on. Anyone who can open it can read the files, including hostnames and commands. Keep secrets out of them.
 - Browsers load service icons from external URLs. Remove `icon` from a file to avoid this.
 
