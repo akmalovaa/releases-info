@@ -4,7 +4,6 @@ releases-info это просто инструкции для агента + в�
 
 Пусть AI-агент проверит все обновления для ваших сервисов и подскажет, какие стоит поставить сейчас, а какие можно пропустить.
 
-[![Check](https://github.com/akmalovaa/releases-info/actions/workflows/check.yml/badge.svg)](https://github.com/akmalovaa/releases-info/actions/workflows/check.yml)
 [Быстрый старт](#быстрый-старт) · [Посмотреть демо](#посмотреть-демо) · [Пример разбора](examples/nginx.md) · [Сравнение](#сравнение-с-аналогами) · [English](README.md)
 
 ![Панель с десятью сервисами и открытым разбором обновления NGINX на edge-01.](docs/updates.ru.png)
