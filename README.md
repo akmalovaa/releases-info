@@ -1,4 +1,4 @@
-# releases-info
+# Releases info
 
 releases-info is just a set of instructions for your agent and a web UI for the results. You can see what's new and useful for your project, which vulnerabilities have been fixed and what might break when you update.
 
