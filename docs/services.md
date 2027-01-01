@@ -51,7 +51,7 @@ on its next refresh. Keep templates and instructions elsewhere, because the page
 
 ## Check each service
 
-Repeat steps 1–5 for each service.
+Repeat steps 1–6 for each service.
 
 1. **Read the file**, including `notes` and any pinned `branch`. Keep the old versions and review for comparison.
 2. **Find the running version** at **each** location. Verify that `check` only reads state, then run it.
@@ -65,7 +65,7 @@ Repeat steps 1–5 for each service.
 
    | Field in `reports` | How to use it |
    |---|---|
-   | `latest` | The update target. The highest final release, limited to `branch` if it is set |
+   | `latest` | A candidate for the update target. The highest final release, limited to `branch` if it is set. It can be a Mainline release, so verify it as described below |
    | `toRead` | Releases to read, from the oldest installation up to `latest` |
    | `latestByBranch` | The last patch of each `major.minor`. Look up the installed branches and `newerBranches` here |
    | `manual` or `"isInstalledFound": false` | Verify the range on `releases_url`. When present, `missingInstalled` lists all installed versions missing from the fetched releases |
@@ -78,9 +78,14 @@ Repeat steps 1–5 for each service.
    |---|---|
    | Every version matches `latest` | Remove `verdict` and everything below the YAML header |
    | The saved review covers the same installations and target | Keep it. Refresh any changed branch information and sources |
-   | Anything else | Open every release in `toRead`, then write a [review](#review) |
+   | Anything else | Complete step 5, then write a [review](#review) |
 
-5. **Save** `description`, `installed`, `latest` and the review together. Preserve `branch` and `notes`.
+5. **Compare the changes with the user's configuration** when a new review is needed. Open every release
+   in `toRead`, or in the range you verified on `releases_url`. Then read the service's configuration at
+   **each** location, such as its Compose file or manifest, config files and enabled modules. Skip secret values.
+   Finish when you have marked every vulnerability, breaking change and feature worth mentioning as
+   “applies”, “doesn't apply” or “couldn't check”.
+6. **Save** `description`, `installed`, `latest` and the review together. Preserve `branch` and `notes`.
    Set `checked_at` to today's date even when nothing changed.
    - Refresh `description` in the user's language on **every** check. Keep the sentence about the
      service. If there are newer branches or channels than `latest`, such as Mainline, add the exact
@@ -88,7 +93,7 @@ Repeat steps 1–5 for each service.
      `latest` itself, because the dashboard already shows it.
    - If a version or the review could not be verified, keep the previous values and date, and
      continue with the next service.
-6. **Validate and report.** Run `npm --prefix frontend run check` and fix file format problems in scope.
+7. **Validate and report.** Run `npm --prefix frontend run check` and fix file format problems in scope.
    Report which updates matter and why. Name every service you could not verify and the reason,
    even if its previous file still appears in `finished`.
 
@@ -120,8 +125,8 @@ a review, `latest` is outside the pinned `branch`, or an installation is newer t
 ### Review
 
 Write below the YAML header in the user's language. Start with one sentence that helps them decide.
-Only include claims supported by the pages you read and the user's configuration. Check each point
-against that configuration and say whether it applies. Write “if you use X” only when you can't check.
+Only include claims supported by the pages you read and the user's configuration. Say whether each
+point applies to this setup. Write “if you use X” only when you couldn't check.
 
 Then use these level-two headings and one `- ` per point. Write the headings exactly as shown, in
 English or Russian, even if the text is in another language. Omit empty sections.
